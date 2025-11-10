@@ -1,0 +1,457 @@
+/* ملف style.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 600px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2c2840;
+  color: #fff;
+}
+button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+/* ملف dashboard.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+.section {
+  background-color: #2c2840;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.section h3 {
+  color: #00cfc1;
+  margin-bottom: 1rem;
+}
+.info {
+  margin-bottom: 0.5rem;
+}
+.info span {
+  font-weight: bold;
+  color: #ccc;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+}
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2c2840;
+  color: #fff;
+}
+button {
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+/* ملف bookings.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 700px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+.section {
+  background-color: #2c2840;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.section h3 {
+  color: #00cfc1;
+  margin-bottom: 1rem;
+}
+ul {
+  padding-right: 1rem;
+}
+li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+/* ملف edit.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 600px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2c2840;
+  color: #fff;
+}
+button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+/* ملف stats.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 700px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+.section {
+  background-color: #2c2840;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.section h3 {
+  color: #00cfc1;
+  margin-bottom: 1rem;
+}
+.stat {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+.stat span {
+  font-weight: bold;
+  color: #ccc;
+}
+/* ملف preview.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 800px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+.gallery {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.gallery img {
+  width: 48%;
+  border-radius: 8px;
+}
+.section {
+  background-color: #2c2840;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+.section h3 {
+  color: #00cfc1;
+  margin-bottom: 0.5rem;
+}
+ul {
+  padding-right: 1rem;
+}
+li {
+  margin-bottom: 0.5rem;
+}
+button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+/* ملف booking.css */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 600px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2c2840;
+  color: #fff;
+}
+button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تأكيد الحجز - فيلوريا</title>
+  <link rel="stylesheet" href="confirmation.css" />
+</head>
+<body>
+  <h2>✅ تم تأكيد حجزك بنجاح</h2>
+
+  <div class="section">
+    <p>شكرًا لك <strong>سلطان القحطاني</strong> على حجزك في <strong>فيلا الظلال الراقية</strong>.</p>
+    <p>تاريخ الوصول: <strong>1 ديسمبر</strong></p>
+    <p>تاريخ المغادرة: <strong>5 ديسمبر</strong></p>
+    <p>عدد الليالي: <strong>4</strong></p>
+    <p>عدد الضيوف: <strong>3</strong></p>
+    <p>طريقة الدفع: <strong>Apple Pay</strong></p>
+    <p>المبلغ الإجمالي: <strong>7,000 ر.س</strong></p>
+  </div>
+
+  <button onclick="window.print()">🧾 طباعة الفاتورة</button>
+</body>
+</html>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 600px;
+  margin: auto;
+}
+h2 {
+  text-align: center;
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2c2840;
+  color: #fff;
+}
+button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+h2 {
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+.section {
+  background-color: #2c2840;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  text-align: right;
+}
+.section p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+.section span {
+  font-weight: bold;
+  color: #ccc;
+}
+button {
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #1f1b2e;
+  color: #fff;
+  padding: 2rem;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+h2 {
+  color: #00cfc1;
+  margin-bottom: 2rem;
+}
+.section {
+  background-color: #2c2840;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  text-align: right;
+}
+.section p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+}
+.section span {
+  font-weight: bold;
+  color: #ccc;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+button {
+  background-color: #00cfc1;
+  color: #1f1b2e;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background-color: #00b3a9;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #calendar, #calendar * {
+    visibility: visible;
+  }
+  #calendar {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}

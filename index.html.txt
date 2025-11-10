@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة العقار - فيلوريا</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1f1b2e;
+      color: #fff;
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      color: #00cfc1;
+      margin-bottom: 2rem;
+    }
+    .section {
+      background-color: #2c2840;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .section h3 {
+      color: #00cfc1;
+      margin-bottom: 1rem;
+    }
+    .info {
+      margin-bottom: 0.5rem;
+    }
+    .info span {
+      font-weight: bold;
+      color: #ccc;
+    }
+    button {
+      background-color: #00cfc1;
+      color: #1f1b2e;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:hover {
+      background-color: #00b3a9;
+    }
+    ul {
+      padding-right: 1rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <h2>إدارة العقار: فيلا الظلال الراقية</h2>
+
+  <div class="section">
+    <h3>معلومات العقار</h3>
+    <div class="info"><span>المدينة:</span> جدة</div>
+    <div class="info"><span>نوع العقار:</span> فيلا</div>
+    <div class="info"><span>عدد الغرف:</span> 4</div>
+    <div class="info"><span>عدد الأسرة:</span> 6</div>
+    <div class="info"><span>وسائل الراحة:</span> مسبح، واي فاي، مطبخ</div>
+    <div class="info"><span>السعر لليلة:</span> 1750 ر.س</div>
+    <div class="info"><span>الترخيص السياحي:</span> TRX-2025-001</div>
+    <button onclick="editProperty()">تعديل العقار</button>
+    <button onclick="deleteProperty()">حذف العقار</button>
+  </div>
+
+  <div class="section">
+    <h3>الحجوزات المرتبطة</h3>
+    <ul>
+      <li>ضيف: محمد العتيبي – من 1 ديسمبر إلى 5 ديسمبر – الحالة: مؤكد</li>
+      <li>ضيف: نورة الزهراني – من 10 ديسمبر إلى 12 ديسمبر – الحالة: بانتظار</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>التقييمات</h3>
+    <ul>
+      <li>⭐️⭐️⭐️⭐️⭐️ – "إقامة ممتازة، كل شيء راقٍ ونظيف" – محمد</li>
+      <li>⭐️⭐️⭐️⭐️ – "الموقع رائع لكن الإنترنت ضعيف قليلاً" – نورة</li>
+    </ul>
+  </div>
+
+  <script>
+    function editProperty() {
+      alert("سيتم فتح نموذج تعديل العقار قريبًا");
+    }
+
+    function deleteProperty() {
+      if (confirm("هل أنت متأكد من حذف هذا العقار؟")) {
+        // ربط مع API أو Firebase لحذف العقار
+        alert("تم حذف العقار بنجاح");
+      }
+    }
+
+    // يمكن لاحقًا تحميل البيانات ديناميكيًا من قاعدة البيانات
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم المضيف - فيلوريا</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <h2>لوحة تحكم المضيف</h2>
+
+  <div class="section" id="hostInfo">
+    <h3>بيانات المضيف</h3>
+    <div class="info"><span>الاسم:</span> سلطان القحطاني</div>
+    <div class="info"><span>البريد:</span> sultan@veloria.sa</div>
+    <div class="info"><span>الجوال:</span> +966555555555</div>
+    <div class="info"><span>المدينة:</span> جدة</div>
+    <button onclick="editProfile()">تعديل البيانات</button>
+  </div>
+
+  <div class="section" id="propertyInfo">
+    <h3>عقاراتك</h3>
+    <div class="info"><span>العقار:</span> فيلا الظلال الراقية</div>
+    <div class="info"><span>السعر لليلة:</span> 1750 ر.س</div>
+    <div class="info"><span>الحجوزات:</span> 12</div>
+    <div class="info"><span>الأرباح:</span> 21,000 ر.س</div>
+    <button onclick="toggleForm()">+ إضافة عقار</button>
+
+    <form id="addPropertyForm" style="display:none; margin-top:1rem;">
+      <label>اسم العقار:</label>
+      <input type="text" name="title" required />
+      <label>الوصف:</label>
+      <input type="text" name="description" required />
+      <label>المدينة:</label>
+      <input type="text" name="location" required />
+      <label>نوع العقار:</label>
+      <select name="type" required>
+        <option value="فيلا">فيلا</option>
+        <option value="شقة">شقة</option>
+        <option value="شاليه">شاليه</option>
+        <option value="بيت ريفي">بيت ريفي</option>
+      </select>
+      <label>عدد الغرف:</label>
+      <input type="number" name="rooms" min="1" required />
+      <label>عدد الأسرة:</label>
+      <input type="number" name="beds" min="1" required />
+      <label>وسائل الراحة:</label>
+      <input type="text" name="amenities" placeholder="مسبح، واي فاي، مطبخ" />
+      <label>السعر لليلة (ر.س):</label>
+      <input type="number" name="price_per_night" min="100" required />
+      <label>رقم الترخيص السياحي:</label>
+      <input type="text" name="license_number" required />
+      <label>رابط صورة العقار:</label>
+      <input type="url" name="image_url" />
+      <button type="submit">حفظ العقار</button>
+    </form>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الحجوزات والتقييمات - فيلوريا</title>
+  <link rel="stylesheet" href="bookings.css" />
+</head>
+<body>
+  <h2>الحجوزات والتقييمات لعقارك</h2>
+
+  <div class="section">
+    <h3>الحجوزات الحالية</h3>
+    <ul id="bookingList">
+      <li>ضيف: محمد العتيبي – من 1 ديسمبر إلى 5 ديسمبر – الحالة: مؤكد</li>
+      <li>ضيف: نورة الزهراني – من 10 ديسمبر إلى 12 ديسمبر – الحالة: بانتظار</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>التقييمات</h3>
+    <ul id="reviewList">
+      <li>⭐️⭐️⭐️⭐️⭐️ – "إقامة ممتازة، كل شيء راقٍ ونظيف" – محمد</li>
+      <li>⭐️⭐️⭐️⭐️ – "الموقع رائع لكن الإنترنت ضعيف قليلاً" – نورة</li>
+    </ul>
+  </div>
+
+  <script src="bookings.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعديل العقار - فيلوريا</title>
+  <link rel="stylesheet" href="edit.css" />
+</head>
+<body>
+  <h2>تعديل بيانات العقار</h2>
+
+  <form id="editPropertyForm">
+    <label>اسم العقار:</label>
+    <input type="text" name="title" value="فيلا الظلال الراقية" required />
+
+    <label>الوصف:</label>
+    <input type="text" name="description" value="فيلا فاخرة في جدة بإطلالة ساحرة ومسبح خاص" required />
+
+    <label>المدينة:</label>
+    <input type="text" name="location" value="جدة" required />
+
+    <label>نوع العقار:</label>
+    <select name="type" required>
+      <option value="فيلا" selected>فيلا</option>
+      <option value="شقة">شقة</option>
+      <option value="شاليه">شاليه</option>
+      <option value="بيت ريفي">بيت ريفي</option>
+    </select>
+
+    <label>عدد الغرف:</label>
+    <input type="number" name="rooms" value="4" min="1" required />
+
+    <label>عدد الأسرة:</label>
+    <input type="number" name="beds" value="6" min="1" required />
+
+    <label>وسائل الراحة:</label>
+    <input type="text" name="amenities" value="مسبح، واي فاي، مطبخ" />
+
+    <label>السعر لليلة (ر.س):</label>
+    <input type="number" name="price_per_night" value="1750" min="100" required />
+
+    <label>رقم الترخيص السياحي:</label>
+    <input type="text" name="license_number" value="TRX-2025-001" required />
+
+    <label>رابط صورة العقار:</label>
+    <input type="url" name="image_url" value="https://cdn.veloria.sa/properties/001/main.jpg" />
+
+    <button type="submit">حفظ التعديلات</button>
+  </form>
+
+  <script src="edit.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إحصائيات العقار - فيلوريا</title>
+  <link rel="stylesheet" href="stats.css" />
+</head>
+<body>
+  <h2>إحصائيات العقار: فيلا الظلال الراقية</h2>
+
+  <div class="section">
+    <h3>نسبة الإشغال</h3>
+    <div class="stat"><span>آخر 30 يوم:</span> 85%</div>
+    <div class="stat"><span>آخر 90 يوم:</span> 78%</div>
+  </div>
+
+  <div class="section">
+    <h3>عدد الحجوزات</h3>
+    <div class="stat"><span>هذا الشهر:</span> 12 حجز</div>
+    <div class="stat"><span>إجمالي السنة:</span> 94 حجز</div>
+  </div>
+
+  <div class="section">
+    <h3>متوسط التقييم</h3>
+    <div class="stat"><span>عدد التقييمات:</span> 37</div>
+    <div class="stat"><span>المتوسط العام:</span> ⭐️⭐️⭐️⭐️ (4.2)</div>
+  </div>
+
+  <div class="section">
+    <h3>الأرباح</h3>
+    <div class="stat"><span>هذا الشهر:</span> 21,000 ر.س</div>
+    <div class="stat"><span>إجمالي السنة:</span> 162,750 ر.س</div>
+  </div>
+
+  <script src="stats.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فيلا الظلال الراقية - فيلوريا</title>
+  <link rel="stylesheet" href="preview.css" />
+</head>
+<body>
+  <h2>فيلا الظلال الراقية</h2>
+
+  <div class="gallery">
+    <img src="https://cdn.veloria.sa/properties/001/main.jpg" alt="صورة العقار" />
+    <img src="https://cdn.veloria.sa/properties/001/pool.jpg" alt="المسبح" />
+  </div>
+
+  <div class="section">
+    <h3>الوصف</h3>
+    <p>فيلا فاخرة في جدة بإطلالة ساحرة ومسبح خاص، مثالية للعائلات والرحلات الهادئة.</p>
+  </div>
+
+  <div class="section">
+    <h3>الموقع</h3>
+    <p>جدة – حي الشاطئ</p>
+  </div>
+
+  <div class="section">
+    <h3>تفاصيل الإقامة</h3>
+    <ul>
+      <li>نوع العقار: فيلا</li>
+      <li>عدد الغرف: 4</li>
+      <li>عدد الأسرة: 6</li>
+      <li>وسائل الراحة: مسبح، واي فاي، مطبخ، مواقف</li>
+      <li>السعر لليلة: 1750 ر.س</li>
+      <li>الترخيص السياحي: TRX-2025-001</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>التقييمات</h3>
+    <ul>
+      <li>⭐️⭐️⭐️⭐️⭐️ – "إقامة ممتازة، كل شيء راقٍ ونظيف" – محمد</li>
+      <li>⭐️⭐️⭐️⭐️ – "الموقع رائع لكن الإنترنت ضعيف قليلاً" – نورة</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <button onclick="bookNow()">احجز الآن</button>
+  </div>
+
+  <script src="preview.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز العقار - فيلوريا</title>
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body>
+  <h2>احجز إقامتك في فيلا الظلال الراقية</h2>
+
+  <form id="bookingForm">
+    <label>الاسم الكامل:</label>
+    <input type="text" name="full_name" required />
+
+    <label>البريد الإلكتروني:</label>
+    <input type="email" name="email" required />
+
+    <label>رقم الجوال:</label>
+    <input type="tel" name="phone" required placeholder="+966..." />
+
+    <label>تاريخ الوصول:</label>
+    <input type="date" name="start_date" required />
+
+    <label>تاريخ المغادرة:</label>
+    <input type="date" name="end_date" required />
+
+    <label>عدد الضيوف:</label>
+    <input type="number" name="guests" min="1" required />
+
+    <label>طريقة الدفع:</label>
+    <select name="payment_method" required>
+      <option value="stc_pay">STC Pay</option>
+      <option value="apple_pay">Apple Pay</option>
+      <option value="visa">Visa / Mada</option>
+    </select>
+
+    <button type="submit">تأكيد الحجز والدفع</button>
+  </form>
+
+  <script src="booking.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تأكيد الحجز - فيلوريا</title>
+  <link rel="stylesheet" href="confirmation.css" />
+</head>
+<body>
+  <h2>✅ تم تأكيد حجزك بنجاح</h2>
+
+  <div class="section">
+    <p>شكرًا لك <strong>سلطان القحطاني</strong> على حجزك في <strong>فيلا الظلال الراقية</strong>.</p>
+    <p>تاريخ الوصول: <strong>1 ديسمبر</strong></p>
+    <p>تاريخ المغادرة: <strong>5 ديسمبر</strong></p>
+    <p>عدد الليالي: <strong>4</strong></p>
+    <p>عدد الضيوف: <strong>3</strong></p>
+    <p>طريقة الدفع: <strong>Apple Pay</strong></p>
+    <p>المبلغ الإجمالي: <strong>7,000 ر.س</strong></p>
+  </div>
+
+  <button onclick="window.print()">🧾 طباعة الفاتورة</button>
+</body>
+</html>
+<p>رقم الحجز: <strong>#VEL-2025-001</strong></p>
+<p>تاريخ الحجز: <strong>5 نوفمبر 2025</strong></p>
+<p>الضريبة (15%): <strong>1,050 ر.س</strong></p>
+<p>الإجمالي شامل الضريبة: <strong>8,050 ر.س</strong></p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الحجوزات - فيلوريا</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1f1b2e; color: #fff; padding: 2rem; max-width: 800px; margin: auto; }
+    h2 { text-align: center; color: #00cfc1; margin-bottom: 2rem; }
+    .booking { background: #2c2840; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    .booking p { margin: 0.5rem 0; }
+    .booking button { margin-top: 0.5rem; background: #00cfc1; color: #1f1b2e; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>إدارة الحجوزات</h2>
+  <div id="bookingsContainer"></div>
+
+  <script>
+    const bookings = [
+      { guest: "محمد العتيبي", from: "1 ديسمبر", to: "5 ديسمبر", status: "مؤكد" },
+      { guest: "نورة الزهراني", from: "10 ديسمبر", to: "12 ديسمبر", status: "بانتظار" }
+    ];
+
+    const container = document.getElementById("bookingsContainer");
+    bookings.forEach(b => {
+      container.innerHTML += `
+        <div class="booking">
+          <p><strong>الضيف:</strong> ${b.guest}</p>
+          <p><strong>الفترة:</strong> ${b.from} إلى ${b.to}</p>
+          <p><strong>الحالة:</strong> ${b.status}</p>
+          ${b.status === "بانتظار" ? `<button onclick="confirmBooking('${b.guest}')">تأكيد الحجز</button>` : ""}
+        </div>`;
+    });
+
+    function confirmBooking(name) {
+      alert(`تم تأكيد حجز ${name}`);
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الحجوزات - فيلوريا</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1f1b2e; color: #fff; padding: 2rem; max-width: 800px; margin: auto; }
+    h2 { text-align: center; color: #00cfc1; margin-bottom: 2rem; }
+    .booking { background: #2c2840; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    .booking p { margin: 0.5rem 0; }
+    .booking button { margin-top: 0.5rem; background: #00cfc1; color: #1f1b2e; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>إدارة الحجوزات</h2>
+  <div id="bookingsContainer"></div>
+
+  <script>
+    const bookings = [
+      { guest: "محمد العتيبي", from: "1 ديسمبر", to: "5 ديسمبر", status: "مؤكد" },
+      { guest: "نورة الزهراني", from: "10 ديسمبر", to: "12 ديسمبر", status: "بانتظار" }
+    ];
+
+    const container = document.getElementById("bookingsContainer");
+    bookings.forEach(b => {
+      container.innerHTML += `
+        <div class="booking">
+          <p><strong>الضيف:</strong> ${b.guest}</p>
+          <p><strong>الفترة:</strong> ${b.from} إلى ${b.to}</p>
+          <p><strong>الحالة:</strong> ${b.status}</p>
+          ${b.status === "بانتظار" ? `<button onclick="confirmBooking('${b.guest}')">تأكيد الحجز</button>` : ""}
+        </div>`;
+    });
+
+    function confirmBooking(name) {
+      alert(`تم تأكيد حجز ${name}`);
+    }
+  </script>
+</body>
+</html>
+<div id="chart"></div>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+function renderCharts(stats) {
+  const options = {
+    chart: { type: 'radialBar' },
+    series: [stats.occupancy_rate],
+    labels: ['نسبة الإشغال']
+  };
+  new ApexCharts(document.querySelector("#chart"), options).render();
+}
+</script>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>إحصائيات العقار - فيلوريا</title>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #1f1b2e; color: #fff; padding: 2rem; max-width: 800px; margin: auto; }
+    h2 { text-align: center; color: #00cfc1; margin-bottom: 2rem; }
+    .chart-box { background: #2c2840; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <h2>إحصائيات فيلا الظلال الراقية</h2>
+  <div class="chart-box"><div id="occupancyChart"></div></div>
+  <div class="chart-box"><div id="earningsChart"></div></div>
+
+  <script>
+    const occupancyOptions = {
+      chart: { type: 'radialBar' },
+      series: [85],
+      labels: ['نسبة الإشغال'],
+      colors: ['#00cfc1']
+    };
+    new ApexCharts(document.querySelector("#occupancyChart"), occupancyOptions).render();
+
+    const earningsOptions = {
+      chart: { type: 'bar' },
+      series: [{ name: 'الأرباح', data: [21000, 18500, 24000, 19500] }],
+      xaxis: { categories: ['يناير', 'فبراير', 'مارس', 'أبريل'] },
+      colors: ['#00cfc1']
+    };
+    new ApexCharts(document.querySelector("#earningsChart"), earningsOptions).render();
+  </script>
+</body>
+</html>
+<h2>فيلا الظلال الراقية</h2>
+<div class="gallery">
+  <img src="https://cdn.veloria.sa/properties/001/main.jpg" />
+</div>
+<div class="section">
+  <h3>الوصف</h3>
+  <p>فيلا فاخرة في جدة بإطلالة ساحرة ومسبح خاص</p>
+</div>
+<div class="section">
+  <h3>تفاصيل الإقامة</h3>
+  <ul>
+    <li>عدد الغرف: 4</li>
+    <li>عدد الأسرة: 6</li>
+    <li>السعر: 1750 ر.س</li>
+  </ul>
+</div>
+<button onclick="window.location.href='booking.html'">احجز الآن</button>
+<form id="bookingForm">
+  <label>تاريخ الوصول:</label>
+  <input type="date" name="start_date" required />
+  <label>تاريخ المغادرة:</label>
+  <input type="date" name="end_date" required />
+  <label>عدد الضيوف:</label>
+  <input type="number" name="guests" min="1" required />
+  <label>طريقة الدفع:</label>
+  <select name="payment_method">
+    <option value="stc_pay">STC Pay</option>
+    <option value="apple_pay">Apple Pay</option>
+  </select>
+  <button type="submit">تأكيد الحجز</button>
+</form>
+
+<script>
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(this).entries());
+    const nights = (new Date(data.end_date) - new Date(data.start_date)) / (1000 * 60 * 60 * 24);
+    const total = nights * 1750;
+    alert(`عدد الليالي: ${nights}، المبلغ: ${total} ر.س`);
+    // send to API or Firebase
+  });
+</script>
+<table>
+  <thead>
+    <tr>
+      <th>العقار</th>
+      <th>المدينة</th>
+      <th>الحجوزات</th>
+      <th>التقييم</th>
+      <th>الحالة</th>
+      <th>إجراء</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>فيلا الظلال</td>
+      <td>جدة</td>
+      <td>94</td>
+      <td>4.2 ⭐️</td>
+      <td>نشط</td>
+      <td><button>إيقاف</button></td>
+    </tr>
+  </tbody>
+</table>
+<div class="section">
+  <h3>إحصائيات العقار</h3>
+  <p>نسبة الإشغال: <strong id="occupancy">--</strong>%</p>
+  <p>عدد الحجوزات: <strong id="bookings">--</strong></p>
+  <p>متوسط التقييم: <strong id="rating">--</strong> ⭐️</p>
+</div>
+
+<script>
+  import { getFirestore, doc, getDoc } from "firebase/firestore";
+  const db = getFirestore();
+  const ref = doc(db, "statistics", "001");
+
+  getDoc(ref).then(snap => {
+    const stats = snap.data();
+    document.getElementById("occupancy").textContent = stats.occupancy_rate;
+    document.getElementById("bookings").textContent = stats.bookings;
+    document.getElementById("rating").textContent = stats.avg_rating;
+  });
+</script>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>حجز العقار - فيلوريا</title>
+  <link rel="stylesheet" href="booking.css" />
+  <script type="module" src="booking.js"></script>
+</head>
+<body>
+  <h2>احجز إقامتك في فيلا الظلال الراقية</h2>
+  <form id="bookingForm">
+    <label>الاسم الكامل:</label>
+    <input type="text" name="full_name" required />
+    <label>البريد الإلكتروني:</label>
+    <input type="email" name="email" required />
+    <label>رقم الجوال:</label>
+    <input type="tel" name="phone" required />
+    <label>تاريخ الوصول:</label>
+    <input type="date" name="start_date" required />
+    <label>تاريخ المغادرة:</label>
+    <input type="date" name="end_date" required />
+    <label>عدد الضيوف:</label>
+    <input type="number" name="guests" min="1" required />
+    <label>طريقة الدفع:</label>
+    <select name="payment_method">
+      <option value="stc_pay">STC Pay</option>
+      <option value="apple_pay">Apple Pay</option>
+    </select>
+    <button type="submit">تأكيد الحجز</button>
+  </form>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تأكيد الحجز - فيلوريا</title>
+  <link rel="stylesheet" href="confirmation.css" />
+</head>
+<body>
+  <h2>✅ تم تأكيد حجزك بنجاح</h2>
+
+  <div class="section" id="confirmationDetails">
+    <!-- سيتم تعبئة البيانات تلقائيًا -->
+  </div>
+
+  <button onclick="window.print()">🧾 طباعة الفاتورة</button>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("bookingData"));
+    document.getElementById("confirmationDetails").innerHTML = `
+      <p><span>الضيف:</span> ${data.full_name}</p>
+      <p><span>البريد الإلكتروني:</span> ${data.email}</p>
+      <p><span>رقم الجوال:</span> ${data.phone}</p>
+      <p><span>الفترة:</span> ${data.start_date} إلى ${data.end_date}</p>
+      <p><span>عدد الليالي:</span> ${data.nights}</p>
+      <p><span>عدد الضيوف:</span> ${data.guests}</p>
+      <p><span>طريقة الدفع:</span> ${data.payment_method}</p>
+      <p><span>المبلغ الإجمالي:</span> ${data.total_price} ر.س</p>
+    `;
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تأكيد الحجز - فيلوريا</title>
+  <link rel="stylesheet" href="confirmation.css" />
+</head>
+<body>
+  <h2>✅ تم تأكيد حجزك بنجاح</h2>
+
+  <div class="section" id="confirmationDetails">
+    <!-- سيتم تعبئة البيانات تلقائيًا -->
+  </div>
+
+  <div class="actions">
+    <button onclick="window.print()">🧾 طباعة الفاتورة</button>
+    <button onclick="window.location.href='index.html'">🏠 العودة إلى الصفحة الرئيسية</button>
+    <button onclick="viewDetails()">📄 عرض تفاصيل الحجز</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("bookingData"));
+    document.getElementById("confirmationDetails").innerHTML = `
+      <p><span>الضيف:</span> ${data.full_name}</p>
+      <p><span>البريد الإلكتروني:</span> ${data.email}</p>
+      <p><span>رقم الجوال:</span> ${data.phone}</p>
+      <p><span>الفترة:</span> ${data.start_date} إلى ${data.end_date}</p>
+      <p><span>عدد الليالي:</span> ${data.nights}</p>
+      <p><span>عدد الضيوف:</span> ${data.guests}</p>
+      <p><span>طريقة الدفع:</span> ${data.payment_method}</p>
+      <p><span>المبلغ الإجمالي:</span> ${data.total_price} ر.س</p>
+    `;
+
+    function viewDetails() {
+      alert(`رقم الحجز: VEL-${Date.now().toString().slice(-6)}\nتم الحجز بتاريخ: ${new Date().toLocaleDateString("ar-SA")}`);
+    }
+  </script>
+</body>
+</html>
+<h2>سجل حجوزاتي</h2>
+<div id="myBookings"></div>
+
+<script type="module">
+  import { getFirestore, collection, query, where, getDocs } from "firebase/firestore";
+  const db = getFirestore();
+  const userEmail = "sultan@veloria.sa"; // يمكن استبداله بـ localStorage أو auth
+
+  const q = query(collection(db, "bookings"), where("email", "==", userEmail));
+  const snapshot = await getDocs(q);
+
+  const container = document.getElementById("myBookings");
+  snapshot.forEach(doc => {
+    const b = doc.data();
+    container.innerHTML += `
+      <div class="booking">
+        <p><strong>رقم الحجز:</strong> ${doc.id}</p>
+        <p><strong>العقار:</strong> فيلا الظلال</p>
+        <p><strong>الفترة:</strong> ${b.start_date} إلى ${b.end_date}</p>
+        <p><strong>المبلغ:</strong> ${b.total_price} ر.س</p>
+        <hr />
+      </div>
+    `;
+  });
+</script>
+<div class="booking">
+  <p><strong>رقم الحجز:</strong> ${doc.id}</p>
+  <p><strong>الفترة:</strong> ${b.start_date} إلى ${b.end_date}</p>
+  <p><strong>الحالة:</strong> ${b.status}</p>
+  ${b.status !== "ملغي" ? `<button onclick="cancelBooking('${doc.id}')">❌ إلغاء الحجز</button>` : "<p>تم الإلغاء</p>"}
+</div>
+<select id="filterStatus">
+  <option value="all">كل الحالات</option>
+  <option value="مؤكد">مؤكد</option>
+  <option value="بانتظار">بانتظار</option>
+  <option value="ملغي">ملغي</option>
+</select>
+<form id="editBookingForm">
+  <label>تاريخ الوصول:</label>
+  <input type="date" name="start_date" required />
+  <label>تاريخ المغادرة:</label>
+  <input type="date" name="end_date" required />
+  <label>عدد الضيوف:</label>
+  <input type="number" name="guests" min="1" required />
+  <label>طريقة الدفع:</label>
+  <select name="payment_method">
+    <option value="stc_pay">STC Pay</option>
+    <option value="apple_pay">Apple Pay</option>
+  </select>
+  <button type="submit">حفظ التعديلات</button>
+</form>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تفاصيل الحجز - فيلوريا</title>
+  <link rel="stylesheet" href="confirmation.css" />
+</head>
+<body>
+  <h2>📄 تفاصيل الحجز</h2>
+  <div class="section" id="detailsContainer"></div>
+  <button onclick="window.print()">🖨️ طباعة الفاتورة</button>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("bookingData"));
+    document.getElementById("detailsContainer").innerHTML = `
+      <p><span>رقم الحجز:</span> ${data.booking_id}</p>
+      <p><span>الضيف:</span> ${data.full_name}</p>
+      <p><span>البريد:</span> ${data.email}</p>
+      <p><span>الجوال:</span> ${data.phone}</p>
+      <p><span>الفترة:</span> ${data.start_date} إلى ${data.end_date}</p>
+      <p><span>عدد الليالي:</span> ${data.nights}</p>
+      <p><span>عدد الضيوف:</span> ${data.guests}</p>
+      <p><span>طريقة الدفع:</span> ${data.payment_method}</p>
+      <p><span>المبلغ الإجمالي:</span> ${data.total_price} ر.س</p>
+    `;
+  </script>
+</body>
+</html>
+<div class="request">
+  <p>طلب تعديل من محمد العتيبي</p>
+  <p>من 1 ديسمبر → 10 ديسمبر</p>
+  <p>إلى 5 ديسمبر → 15 ديسمبر</p>
+  <button onclick="approveChange('abc123')">✅ قبول</button>
+  <button onclick="rejectChange('abc123')">❌ رفض</button>
+</div>
+<h2>طلب تعديل الحجز</h2>
+<form id="editRequestForm">
+  <label>رقم الحجز:</label>
+  <input type="text" name="booking_id" required />
+
+  <label>تاريخ الوصول الجديد:</label>
+  <input type="date" name="new_start_date" required />
+
+  <label>تاريخ المغادرة الجديد:</label>
+  <input type="date" name="new_end_date" required />
+
+  <label>عدد الضيوف الجديد:</label>
+  <input type="number" name="new_guests" min="1" required />
+
+  <label>طريقة الدفع الجديدة:</label>
+  <select name="new_payment_method">
+    <option value="stc_pay">STC Pay</option>
+    <option value="apple_pay">Apple Pay</option>
+  </select>
+
+  <button type="submit">إرسال الطلب</button>
+</form>
+<h3>طلبات تعديل الحجوزات</h3>
+<div id="editRequests"></div>
+<h3>سجل التعديلات</h3>
+<ul id="changeLog"></ul>
+
+<script>
+  const log = [
+    { field: "start_date", old: "2025-12-01", new: "2025-12-10" },
+    { field: "guests", old: "2", new: "4" }
+  ];
+  const container = document.getElementById("changeLog");
+  log.forEach(c => {
+    container.innerHTML += `<li>${c.field}: من ${c.old} إلى ${c.new}</li>`;
+  });
+</script>
+<h2>طلبات تعديل الحجوزات لعقاراتك</h2>
+<select id="propertyFilter">
+  <option value="all">كل العقارات</option>
+  <option value="001">فيلا الظلال</option>
+  <option value="002">شاليه الرمال</option>
+</select>
+<div id="editRequests"></div>
+<h2>حالة طلبات تعديل الحجز</h2>
+<div id="myEditRequests"></div>
+<h2>لوحة المشرف – مراجعة طلبات التعديل</h2>
+<select id="statusFilter">
+  <option value="all">كل الحالات</option>
+  <option value="بانتظار">بانتظار</option>
+  <option value="مقبول">مقبول</option>
+  <option value="مرفوض">مرفوض</option>
+</select>
+<div id="editRequests"></div>
+<h3>سجل التعديلات</h3>
+<ul id="logList"></ul>
+
+<script>
+  const logs = [
+    { timestamp: "2025-11-05T14:30:00Z", action: "طلب تعديل", by: "الضيف", details: "تغيير تاريخ الوصول من 1 ديسمبر إلى 10 ديسمبر" },
+    { timestamp: "2025-11-06T09:00:00Z", action: "تم القبول", by: "المضيف", details: "تم تحديث الحجز" }
+  ];
+  const container = document.getElementById("logList");
+  logs.forEach(log => {
+    container.innerHTML += `<li>${new Date(log.timestamp).toLocaleString("ar-SA")} – ${log.by}: ${log.action} – ${log.details}</li>`;
+  });
+</script>
+<h2>لوحة المشرف المركزية</h2>
+<nav>
+  <button onclick="showSection('bookings')">📦 الحجوزات</button>
+  <button onclick="showSection('edits')">✏️ التعديلات</button>
+  <button onclick="showSection('messages')">💬 الرسائل</button>
+</nav>
+
+<div id="bookingsSection" class="section"></div>
+<div id="editsSection" class="section" style="display:none;"></div>
+<div id="messagesSection" class="section" style="display:none;"></div>
+<h2>تسجيل دخول المشرف</h2>
+<form id="adminLoginForm">
+  <label>البريد الإلكتروني:</label>
+  <input type="email" name="email" required />
+  <label>كلمة المرور:</label>
+  <input type="password" name="password" required />
+  <button type="submit">دخول</button>
+</form>
+<h3>سجل نشاط المشرفين</h3>
+<ul id="auditLog"></ul>
+<h2>إدارة المشرفين</h2>
+<form id="addAdminForm">
+  <input type="text" name="name" placeholder="اسم المشرف" required />
+  <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+  <select name="role">
+    <option value="مشرف حجوزات">مشرف حجوزات</option>
+    <option value="مشرف تعديلات">مشرف تعديلات</option>
+  </select>
+  <input type="date" name="expires_at" required />
+  <button type="submit">إضافة مشرف</button>
+</form>
+<h2>إحصائيات المشرفين</h2>
+<table>تعديل حجز",
+  "timestamp": "2025-11-05T14:30:00Z",
+  "property_id": "001"
+}
+<h2>إحصائيات المشرفين</h2>
+<table>
+  <thead>
+    <tr>
+      <th>المشرف</th>
+      <th>عدد التعديلات</th>
+      <th>عدد الإلغاءات</th>
+      <th>عدد المراجعات</th>
+    </tr>
+
+  <thead>
+    <tr>
+      <th>المشرف</th>
+      <th>عدد التعديلات</th>
+      <th>عدد الإلغاءات</th>
+      <th>عدد المراجعات</th>
+    </tr>
+  </thead>
+  <tbody id="statsTable"></tbody>
+</table>
+<h2>📊 مقارنة أداء المشرفين</h2>
+<table>
+  <thead>
+    <tr>
+      <th>المشرف</th>
+      <th>عدد التعديلات</th>
+      <th>عدد الإلغاءات</th>
+      <th>عدد المراجعات</th>
+      <th>الإجمالي</th>
+    </tr>
+  </thead>
+  <tbody id="performanceTable"></tbody>
+</table>
+<button onclick="exportToPDF()">📄 تصدير PDF</button>
+<button onclick="exportToExcel()">📊 تصدير Excel</button>
+<h2>إدارة المشرفين</h2>
+<form id="addAdminForm">
+  <input type="text" name="name" placeholder="اسم المشرف" required />
+  <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+  <select name="role">
+    <option value="مشرف حجوزات">مشرف حجوزات</option>
+    <option value="مشرف تعديلات">مشرف تعديلات</option>
+  </select>
+  <input type="date" name="expires_at" required />
+  <input type="text" name="properties" placeholder="معرفات العقارات (001,002)" />
+  <button type="submit">إضافة مشرف</button>
+</form>
+<h2>إدارة المشرفين</h2>
+<form id="addAdminForm">
+  <input type="text" name="name" placeholder="اسم المشرف" required />
+  <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+  <select name="role">
+    <option value="مشرف حجوزات">مشرف حجوزات</option>
+    <option value="مشرف تعديلات">مشرف تعديلات</option>
+  </select>
+  <input type="date" name="expires_at" required />
+  <input type="text" name="properties" placeholder="معرفات العقارات (001,002)" />
+  <button type="submit">إضافة مشرف</button>
+</form>
+<h2>🕒 سجل نشاط المشرفين</h2>
+<ul id="auditLog"></ul>
+<h2>تقييم المشرفين</h2>
+<table>
+  <thead>
+    <tr>
+      <th>المشرف</th>
+      <th>العمليات</th>
+      <th>الانتهاكات</th>
+      <th>الاستجابة (س)</th>
+      <th>التقييم</th>
+      <th>الدرجة</th>
+    </tr>
+  </thead>
+  <tbody id="ratingTable"></tbody>
+</table>
+<div id="monthlyReport">
+  <h2>📄 تقرير تقييم المشرفين – نوفمبر 2025</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>المشرف</th>
+        <th>تعديلات</th>
+        <th>إلغاءات</th>
+        <th>مراجعات</th>
+        <th>الاستجابة (س)</th>
+        <th>الانتهاكات</th>
+        <th>التقييم</th>
+        <th>الدرجة</th>
+      </tr>
+    </thead>
+    <tbody id="reportTableBody"></tbody>
+  </table>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<button onclick="exportMonthlyReport()">📄 تصدير التقرير PDF</button>
+<h2 id="propertyName"></h2>
+<div id="imageGallery"></div>
+<p id="description"></p>
+<ul id="amenitiesList"></ul>
+<p><strong>السياسات:</strong> <span id="policies"></span></p>
+<p><strong>الموقع:</strong> <span id="location"></span></p>
+<button onclick="startBooking()">احجز الآن</button>
+<h2 id="propertyName"></h2>
+<div id="imageGallery"></div>
+<p id="description"></p>
+<ul id="amenitiesList"></ul>
+<p><strong>السياسات:</strong> <span id="policies"></span></p>
+<p><strong>الموقع:</strong> <span id="location"></span></p>
+<button onclick="startBooking()">احجز الآن</button>
+<h2>📁 أرشيف تقارير المشرفين</h2>
+<ul id="reportList"></ul>
+<h2>تسجيل دخول الضيف</h2>
+<form id="guestLoginForm">
+  <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+  <input type="password" name="password" placeholder="كلمة المرور" required />
+  <button type="submit">دخول</button>
+</form>
+<h2>إدارة العقارات</h2>
+<div id="propertyList"></div>
+<button onclick="showAddForm()">➕ إضافة عقار</button>
+<div id="addForm" style="display:none;">
+  <input type="text" id="name" placeholder="اسم العقار" />
+  <textarea id="description" placeholder="الوصف"></textarea>
+  <button onclick="addProperty()">حفظ</button>
+</div>
+<h2>إنشاء حساب جديد</h2>
+<form id="guestSignupForm">
+  <input type="text" name="full_name" placeholder="الاسم الكامل" required />
+  <input type="email" name="email" placeholder="البريد الإلكتروني" required />
+  <input type="password" name="password" placeholder="كلمة المرور" required />
+  <button type="submit">تسجيل</button>
+</form>
+<h2>📆 تقويم الحجوزات – فيلا الظلال</h2>
+<div id="calendar"></div>
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+<button onclick="window.print()">🖨️ طباعة التقويم</button>
